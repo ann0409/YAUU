@@ -1,0 +1,328 @@
+/* 月老事務所｜月老牽線局 3D 線上拆盲盒樣式 */
+.bb-section {
+  padding: 76px 0 88px;
+  background: linear-gradient(180deg, #F7F2EC 0%, #EFE7DF 100%);
+  border-top: 1px solid #E3D6CE;
+  border-bottom: 1px solid #E3D6CE;
+}
+.bb-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+.bb-head h2 {
+  margin: 8px 0 0;
+  font-size: clamp(1.75rem, 3vw, 2.35rem);
+  color: #382926;
+}
+.bb-head p {
+  margin: 0;
+  color: #6A5753;
+  font-size: 0.96rem;
+  line-height: 1.75;
+}
+.bb-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.bb-step {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #6A5753;
+  background: #FFFDFB;
+  border: 1px solid #E3D6CE;
+  transition: all 0.25s ease;
+}
+.bb-step.active {
+  background: #462D29;
+  color: #FFFDFB;
+  border-color: #462D29;
+}
+.bb-step.done {
+  background: #F3E5E0;
+  color: #462D29;
+  border-color: #CEB5AD;
+}
+.bb-stage-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 38%, #FFFDFB 0%, #F3E5E0 62%, #E5D1C8 100%);
+  border: 1px solid #DFCFC7;
+  box-shadow: 0 18px 42px rgba(56, 41, 38, 0.08);
+}
+.bb-canvas-wrap {
+  position: relative;
+  width: 100%;
+  height: clamp(430px, 60vh, 570px);
+  touch-action: pan-y;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.bb-canvas-wrap.rotatable {
+  cursor: grab;
+  touch-action: none;
+}
+.bb-canvas-wrap.dragging {
+  cursor: grabbing;
+}
+#bb-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.bb-hud-top {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  pointer-events: none;
+  z-index: 5;
+}
+.bb-pill {
+  pointer-events: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 251, 0.94);
+  border: 1px solid #E3D6CE;
+  color: #382926;
+  font-size: 0.85rem;
+  font-weight: 600;
+  box-shadow: 0 4px 14px rgba(56, 41, 38, 0.07);
+}
+.bb-sound-btn {
+  pointer-events: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(255, 253, 251, 0.94);
+  border: 1px solid #E3D6CE;
+  color: #462D29;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.bb-sound-btn:hover {
+  background: #F3E5E0;
+}
+.bb-clue {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  max-width: min(92%, 480px);
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(51, 32, 29, 0.9);
+  color: #FFFDFB;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: center;
+  z-index: 6;
+  pointer-events: none;
+  box-shadow: 0 8px 22px rgba(51, 32, 29, 0.22);
+}
+.bb-clue[hidden] {
+  display: none;
+}
+.bb-loading {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 253, 251, 0.95);
+  border: 1px solid #DFCFC7;
+  color: #462D29;
+  font-size: 0.88rem;
+  font-weight: 600;
+  z-index: 7;
+  pointer-events: none;
+}
+.bb-loading[hidden] {
+  display: none;
+}
+.bb-panel {
+  padding: 20px 24px 26px;
+  background: #FFFDFB;
+  border-top: 1px solid #E8DCD4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+.bb-hint {
+  margin: 0;
+  color: #6A5753;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  text-align: center;
+}
+.bb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.bb-actions[hidden] {
+  display: none;
+}
+.bb-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 1px solid #462D29;
+  background: #462D29;
+  color: #FFFDFB;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+}
+.bb-btn:hover:not(:disabled) {
+  background: #33201D;
+  border-color: #33201D;
+  transform: translateY(-1px);
+}
+.bb-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.bb-btn-secondary {
+  background: #FFFDFB;
+  color: #462D29;
+  border-color: #CEB5AD;
+}
+.bb-btn-secondary:hover:not(:disabled) {
+  background: #F3E5E0;
+  border-color: #B99A90;
+}
+.bb-btn-gold {
+  background: #B88B58;
+  border-color: #B88B58;
+  color: #FFFDFB;
+}
+.bb-btn-gold:hover:not(:disabled) {
+  background: #9E7342;
+  border-color: #9E7342;
+}
+.bb-reveal-box {
+  width: 100%;
+  max-width: 680px;
+  padding: 18px 22px;
+  border-radius: 16px;
+  background: #FAF5F0;
+  border: 1px solid #E3D6CE;
+  text-align: center;
+}
+.bb-reveal-box[hidden] {
+  display: none;
+}
+.bb-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: #E6CFC8;
+  color: #462D29;
+  margin-bottom: 8px;
+}
+.bb-badge.secret {
+  background: linear-gradient(135deg, #D9B07A, #B88446);
+  color: #FFFDFB;
+}
+.bb-reveal-title {
+  margin: 0 0 6px;
+  font-size: 1.38rem;
+  color: #382926;
+}
+.bb-reveal-sub {
+  margin: 0 0 10px;
+  font-size: 0.88rem;
+  color: #7A635E;
+}
+.bb-reveal-quote {
+  margin: 0 auto 14px;
+  max-width: 480px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #FFFDFB;
+  border: 1px dashed #D6C1B8;
+  color: #462D29;
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+.bb-finishes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.bb-finish-label {
+  font-size: 0.82rem;
+  color: #6A5753;
+  margin-right: 4px;
+}
+.bb-swatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid #D9C9C1;
+  background: #FFFDFB;
+  color: #382926;
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.bb-swatch i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+  border: 1px solid rgba(56, 41, 38, 0.25);
+}
+.bb-swatch.active {
+  border-color: #462D29;
+  background: #F3E5E0;
+  font-weight: 700;
+}
+.bb-disclaimer {
+  margin: 14px 0 0;
+  font-size: 0.8rem;
+  color: #826E69;
+  text-align: center;
+}
+@media (max-width: 640px) {
+  .bb-section {
+    padding: 54px 0 64px;
+  }
+  .bb-canvas-wrap {
+    height: 390px;
+  }
+  .bb-panel {
+    padding: 16px;
+  }
+}
